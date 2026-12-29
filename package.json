@@ -1,0 +1,29 @@
+{
+  "name": "the-nerdy-potter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=5185 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@types/dompurify": "^3.0.5",
+    "dompurify": "^3.5.2",
+    "dotenv": "^17.2.3",
+    "lit": "^3.3.3",
+    "marked": "^18.4.4",
+    "vite": "^8.3.0",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "typescript": "^7.0.2"
+  }
+}

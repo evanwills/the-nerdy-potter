@@ -1,0 +1,183 @@
+/* Global design tokens and base reset for The Nerdy Potter.
+ * Follows Modern Web Guidance: native color-scheme, custom properties,
+ * light-dark() with safe fallback, reduced-motion respect, WCAG 2.2 AA contrast.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-med: 200ms;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 60px;
+  --mobile-nav-height: 64px;
+  --content-max: 1120px;
+
+  /* Light theme defaults (60% warm stoneware / 30% bisque surfaces / 10% kiln-amber) */
+  --bg-canvas: #F6F3EE;
+  --bg-surface: #FCFBF8;
+  --bg-subtle: #ECE6DC;
+  --bg-hover: #E5DDD0;
+  --bg-scrim: rgba(24, 21, 19, 0.56);
+
+  --border: #D5CBBF;
+  --border-strong: #85786A;
+
+  --text-primary: #221C18;
+  --text-secondary: #3E362F;
+  --text-muted: #594F45;
+  --text-on-accent: #FFFFFF;
+
+  --accent: #9E441A;
+  --accent-hover: #7E3512;
+  --accent-subtle: #F2E2D6;
+  --accent-text: #853813;
+
+  --success: #235D3A;
+  --success-bg: #E4F0E8;
+  --warning: #7D4B00;
+  --warning-bg: #F7ECDA;
+  --danger: #9E2121;
+  --danger-bg: #F8E5E5;
+
+  --focus-ring: #9E441A;
+  --shadow-sm: 0 1px 2px rgba(34, 28, 24, 0.06);
+  --shadow-lg: 0 16px 40px rgba(34, 28, 24, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-canvas: #181513;
+    --bg-surface: #221E1B;
+    --bg-subtle: #2C2622;
+    --bg-hover: #362F2A;
+    --bg-scrim: rgba(8, 6, 5, 0.72);
+
+    --border: #3E3630;
+    --border-strong: #827468;
+
+    --text-primary: #F3EDE5;
+    --text-secondary: #DFD5C9;
+    --text-muted: #BDB0A3;
+    --text-on-accent: #1B130D;
+
+    --accent: #E8925C;
+    --accent-hover: #F2A778;
+    --accent-subtle: #3A261A;
+    --accent-text: #F2A778;
+
+    --success: #7DD39E;
+    --success-bg: #1D3025;
+    --warning: #F0BA63;
+    --warning-bg: #352815;
+    --danger: #F28B82;
+    --danger-bg: #3B1F1E;
+
+    --focus-ring: #F2A778;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.56);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #181513;
+  --bg-surface: #221E1B;
+  --bg-subtle: #2C2622;
+  --bg-hover: #362F2A;
+  --bg-scrim: rgba(8, 6, 5, 0.72);
+
+  --border: #3E3630;
+  --border-strong: #827468;
+
+  --text-primary: #F3EDE5;
+  --text-secondary: #DFD5C9;
+  --text-muted: #BDB0A3;
+  --text-on-accent: #1B130D;
+
+  --accent: #E8925C;
+  --accent-hover: #F2A778;
+  --accent-subtle: #3A261A;
+  --accent-text: #F2A778;
+
+  --success: #7DD39E;
+  --success-bg: #1D3025;
+  --warning: #F0BA63;
+  --warning-bg: #352815;
+  --danger: #F28B82;
+  --danger-bg: #3B1F1E;
+
+  --focus-ring: #F2A778;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.56);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optical compensation for light ink on dark surfaces */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body {
+    letter-spacing: 0.008em;
+  }
+}
+:root[data-theme='dark'] body {
+  letter-spacing: 0.008em;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}

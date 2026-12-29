@@ -1,0 +1,6 @@
+{
+  "name": "The Nerdy Potter",
+  "description": "Offline-first ceramic studio notebook for documenting pottery projects, glaze and clay tests, and kiln firings.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
